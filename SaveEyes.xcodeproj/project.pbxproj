@@ -1,0 +1,94 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {
+    };
+    objectVersion = 56;
+    objects = {
+        /* Begin PBXBuildFile section */
+        1A2B3C4D5E6F7G8H /* SaveEyesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7G8I */;
+        1A2B3C4D5E6F7G8J /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7G8K */;
+        1A2B3C4D5E6F7G8L /* BreakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7G8M */;
+        1A2B3C4D5E6F7G8N /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7G8O */;
+        1A2B3C4D5E6F7G8P /* TimerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7G8Q */;
+        /* End PBXBuildFile section */
+
+        /* Begin PBXFileReference section */
+        1A2B3C4D5E6F7G8R /* SaveEyes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SaveEyes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        1A2B3C4D5E6F7G8I /* SaveEyesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveEyesApp.swift; sourceTree = "<group>"; };
+        1A2B3C4D5E6F7G8K /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+        1A2B3C4D5E6F7G8M /* BreakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakView.swift; sourceTree = "<group>"; };
+        1A2B3C4D5E6F7G8O /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+        1A2B3C4D5E6F7G8Q /* TimerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerManager.swift; sourceTree = "<group>"; };
+        /* End PBXFileReference section */
+
+        /* Begin PBXFrameworksBuildPhase section */
+        1A2B3C4D5E6F7G8S /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        /* End PBXFrameworksBuildPhase section */
+
+        /* Begin PBXGroup section */
+        1A2B3C4D5E6F7G8T /* SaveEyes */ = {
+            isa = PBXGroup;
+            children = (
+                1A2B3C4D5E6F7G8I /* SaveEyesApp.swift */,
+                1A2B3C4D5E6F7G8K /* MenuBarView.swift */,
+                1A2B3C4D5E6F7G8M /* BreakView.swift */,
+                1A2B3C4D5E6F7G8O /* SettingsView.swift */,
+                1A2B3C4D5E6F7G8Q /* TimerManager.swift */,
+            );
+            path = SaveEyes;
+            sourceTree = "<group>";
+        };
+        /* End PBXGroup section */
+
+        /* Begin PBXNativeTarget section */
+        1A2B3C4D5E6F7G8U /* SaveEyes */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 1A2B3C4D5E6F7G8V;
+            buildPhases = (
+                1A2B3C4D5E6F7G8S /* Frameworks */,
+                1A2B3C4D5E6F7G8W /* Sources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+            );
+            name = SaveEyes;
+            productName = SaveEyes;
+            productReference = 1A2B3C4D5E6F7G8R /* SaveEyes.app */;
+            productType = "com.apple.product-type.application";
+        };
+        /* End PBXNativeTarget section */
+
+        /* Begin XCBuildConfiguration section */
+        1A2B3C4D5E6F7G8X /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                MACOSX_DEPLOYMENT_TARGET = 11.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.example.SaveEyes;
+                PRODUCT_NAME = SaveEyes;
+                SWIFT_VERSION = 5.0;
+            };
+            name = Debug;
+        };
+        /* End XCBuildConfiguration section */
+
+        /* Begin XCConfigurationList section */
+        1A2B3C4D5E6F7G8V /* Build configuration list for PBXNativeTarget "SaveEyes" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                1A2B3C4D5E6F7G8X /* Debug */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Debug;
+        };
+        /* End XCConfigurationList section */
+    };
+    rootObject = 1A2B3C4D5E6F7G8Y /* Project object */;
+}
