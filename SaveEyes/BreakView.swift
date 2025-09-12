@@ -43,7 +43,7 @@ class KeyMonitor: ObservableObject {
 }
 
 struct BreakView: View {
-    let onDismiss: () -> Void
+    let onDismiss: (Bool) -> Void
     let strictMode: Bool
     let exitPhrase: String
     let breakDuration: Double
@@ -52,13 +52,13 @@ struct BreakView: View {
 
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
-    init(onDismiss: @escaping () -> Void, strictMode: Bool, exitPhrase: String, breakDuration: Double) {
+    init(onDismiss: @escaping (Bool) -> Void, strictMode: Bool, exitPhrase: String, breakDuration: Double) {
         self.onDismiss = onDismiss
         self.strictMode = strictMode
         self.exitPhrase = exitPhrase
         self.breakDuration = breakDuration
         self._timeRemaining = State(initialValue: Int(breakDuration))
-        self._keyMonitor = StateObject(wrappedValue: KeyMonitor(targetWord: exitPhrase, onComplete: onDismiss))
+        self._keyMonitor = StateObject(wrappedValue: KeyMonitor(targetWord: exitPhrase, onComplete: { onDismiss(false) }))
     }
 
     private func formatTime(_ seconds: Int) -> String {
@@ -91,11 +91,11 @@ struct BreakView: View {
                                 timeRemaining -= 1
                             }
                             if timeRemaining == 0 {
-                                onDismiss()
+                                onDismiss(true)
                             }
                         }
 
-                                                                                // Progress bar
+                                                                // Progress bar
                     GeometryReader { geometry in
                         ZStack(alignment: .leading) {
                             // Background track
@@ -125,7 +125,7 @@ struct BreakView: View {
                         .foregroundColor(.red)
                         .frame(height: 60)
                 } else {
-                    Button(action: onDismiss) {
+                    Button(action: { onDismiss(false) }) {
                         ZStack {
                             RoundedRectangle(cornerRadius: 8)
                                 .fill(Color(red: 0.0, green: 0.5, blue: 1.0))

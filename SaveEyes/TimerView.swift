@@ -23,6 +23,7 @@ struct TimerView: View {
     let onPreviewBreak: () -> Void
     let onTogglePause: () -> Void
     let onSettings: () -> Void
+    let onHistory: () -> Void
 
     var body: some View {
         VStack(spacing: 16) {
@@ -72,7 +73,7 @@ struct TimerView: View {
                 Button(action: onTogglePause) {
                     ZStack {
                         RoundedRectangle(cornerRadius: 8)
-                            .fill(isPaused ? Color(red: 0.2, green: 0.7, blue: 0.3) : Color(red: 0.9, green: 0.5, blue: 0.1))
+                            .fill(isPaused ? Color(red: 0.1, green: 0.5, blue: 0.2) : Color(red: 0.9, green: 0.5, blue: 0.1))
                             .frame(height: 36)
 
                         HStack(spacing: 8) {
@@ -91,18 +92,25 @@ struct TimerView: View {
 
             // Settings and Quit buttons
             HStack {
-                Button(action: onSettings) {
-                    HStack(spacing: 4) {
+                HStack(spacing: 8) {
+                    Button(action: onSettings) {
                         Image(systemName: "gear")
-                        Text("Settings")
                     }
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 8)
+                    .buttonStyle(.plain)
+                    .padding(6)
+                    .background(Color.secondary.opacity(0.1))
+                    .cornerRadius(6)
+                    .contentShape(Rectangle())
+
+                    Button(action: onHistory) {
+                        Image(systemName: "clock.arrow.circlepath")
+                    }
+                    .buttonStyle(.plain)
+                    .padding(6)
                     .background(Color.secondary.opacity(0.1))
                     .cornerRadius(6)
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
 
                 Spacer()
 

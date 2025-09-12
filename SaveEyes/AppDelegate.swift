@@ -11,6 +11,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var settings = Settings.load()
     private var timeRemaining: Int
     private var isPaused = false
+    private var breakHistory = BreakHistory()
+    private var historyPopover: NSPopover!
 
     override init() {
         self.timeRemaining = Int(settings.breakInterval * 60)
@@ -69,6 +71,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             },
             onSettings: { [weak self] in
                 self?.showSettings()
+            },
+            onHistory: { [weak self] in
+                self?.showHistory()
             }
         )
 
@@ -78,6 +83,27 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         // Store popover
         self.popover = popover
+
+        // Create history popover
+        let historyPopover = NSPopover()
+        historyPopover.contentSize = NSSize(width: 300, height: 400)
+        historyPopover.behavior = .semitransient
+
+        let historyView = HistoryView(
+            history: breakHistory,
+            onClose: { [weak self] in
+                guard let self = self else { return }
+                historyPopover.performClose(nil)
+
+                // Show the timer popover again
+                if let button = self.statusItem.button {
+                    self.popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+                }
+            }
+        )
+
+        historyPopover.contentViewController = NSHostingController(rootView: historyView)
+        self.historyPopover = historyPopover
 
         // Create settings popover
         let settingsPopover = NSPopover()
@@ -122,6 +148,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 },
                 onSettings: { [weak self] in
                     self?.showSettings()
+                },
+                onHistory: { [weak self] in
+                    self?.showHistory()
                 }
             )
 
@@ -196,8 +225,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         )
 
         let breakView = NSHostingView(rootView: BreakView(
-            onDismiss: { [weak self] in
-                self?.endBreak()
+            onDismiss: { [weak self] completed in
+                self?.endBreak(completed: completed)
             },
             strictMode: settings.strictMode,
             exitPhrase: settings.exitPhrase,
@@ -236,7 +265,21 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
 
-    private func endBreak() {
+    private func showHistory() {
+        // Close the timer popover if shown
+        if popover.isShown {
+            popover.performClose(nil)
+        }
+        // Show history immediately
+        if let button = statusItem.button {
+            historyPopover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        }
+    }
+
+    private func endBreak(completed: Bool = true) {
+        // Record the break completion
+        breakHistory.addRecord(duration: settings.breakDuration, completed: completed)
+
         // Ensure we're on the main thread
         // The use of [weak self] in the closure captures a weak reference to self,
         // which prevents a strong reference cycle (retain cycle) between the closure and the AppDelegate instance.
